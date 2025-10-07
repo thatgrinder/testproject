@@ -1,0 +1,121 @@
+🧩 Proposition de projet :
+
+Titre du projet :
+Plateforme e-commerce simple pour la vente de produits gaming.
+
+Description :
+Le site aura :
+
+Une page d’accueil présentant le site, avec un header, main, footer et une navbar pour naviguer entre les pages (produits, panier, connexion, etc.).
+
+Une partie utilisateur permettant de se connecter ou se déconnecter.
+
+🛠️ Technologies utilisées :
+
+Frontend : Angular (Framework)
+
+Backend : Express.js (pour interagir avec la base de données)
+
+ORM : Prisma
+
+Base de données : MySQL
+
+📅 Phases du projet :
+Étape 1 : Modélisation et création de la base de données
+
+Définir les tables et les champs nécessaires.
+
+Déterminer les relations entre les tables.
+
+Créer la base de données MySQL.
+
+Étape 2 : Backend (Express + Prisma)
+
+Établir la connexion entre Express.js et MySQL via Prisma.
+
+Créer et tester les opérations CRUD pour se familiariser avec la technologie.
+
+Étape 3 : Frontend (Angular)
+
+Créer l’application Angular.
+
+Lier le frontend avec le backend d’une façon simple et compréhensible (via API REST).
+
+⏱️ Durée estimée du projet :3 jOURS ; 
+
+
+🧱 Réalisation (Étape 1 : Base de données) : 
+
+-- users
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL, -- stocker un hash (bcrypt)
+  address VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- products
+CREATE TABLE products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sku VARCHAR(50) DEFAULT NULL,
+  name VARCHAR(150) NOT NULL,
+  description VARCHAR(1000),
+  quantity INT DEFAULT 0,
+  price DECIMAL(10,2) NOT NULL,
+  image_url VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- orders (commande)
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+  status VARCHAR(50) DEFAULT 'pending', -- ex: pending, paid, shipped, cancelled
+  total DECIMAL(10,2) DEFAULT 0.00,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- order_items (detailCommande)
+CREATE TABLE order_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id INT NOT NULL,
+  product_id INT NOT NULL,
+  quantity INT NOT NULL,
+  unit_price DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (order_id) REFERENCES orders(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+-- carts (panier)
+CREATE TABLE carts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NULL, -- NULL si panier anonyme (mais si connecté, on stocke user_id)
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- cart_items (PanierProd)
+CREATE TABLE cart_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cart_id INT NOT NULL,
+  product_id INT NOT NULL,
+  quantity INT NOT NULL,
+  FOREIGN KEY (cart_id) REFERENCES carts(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+
+
+
+
+
+
+
+
+
